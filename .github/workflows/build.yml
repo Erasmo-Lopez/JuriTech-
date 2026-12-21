@@ -9,11 +9,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
 
-      - name: Configurar Java
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,15 +21,24 @@ jobs:
 
       - name: Preparar Android
         uses: android-actions/setup-android@v4
-        
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
       - name: Descomprimir proyecto
-        run: unzip -o JuriTech-Android-Proyecto.zip -d .
+        run: unzip -o JuriTech-Android-Proyecto.zip -d proyecto
+
+      - name: Instalar componentes Android
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Compilar APK
+        working-directory: proyecto
         run: gradle assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: JuriTech-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: proyecto/app/build/outputs/apk/debug/app-debug.apk
