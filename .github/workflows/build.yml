@@ -21,6 +21,7 @@ jobs:
 
       - name: Preparar Android
         uses: android-actions/setup-android@v4
+        
       - name: Descomprimir proyecto
         run: unzip -o JuriTech-Android-Proyecto.zip -d .
 
