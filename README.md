@@ -9,9 +9,11 @@ La app muestra una interfaz de chat y un aviso de que la IA aún no está conect
 
 ## Cómo compilar
 1. Instala Android Studio desde https://developer.android.com/studio
-2. Abre la carpeta del proyecto `JuriTech_Android_Project`.
+2. Clona este repositorio y abre su carpeta raíz en Android Studio.
 3. Espera la sincronización de Gradle e instala los componentes SDK que Android Studio solicite.
 4. Menú Build > Build APK(s). El APK de depuración aparecerá en `app/build/outputs/apk/debug/`.
+
+También puedes iniciar el flujo **Build JuriTech APK** desde la pestaña Actions de GitHub. Al terminar correctamente, descarga el artefacto `JuriTech-APK`.
 
 ## Conexión segura a IA
 Antes de compartirlo con otras personas, se necesita un backend proxy con:
